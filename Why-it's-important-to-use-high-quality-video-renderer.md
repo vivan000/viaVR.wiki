@@ -4,7 +4,7 @@ Video renderer is one of the most important parts of the video player. Its job i
 ## Processing chain
 From decoder we get raw frames - they're in YCbCr format, usually with chroma subsampled (4:2:0). Each frame is represented as 3 planes (b/w images): luma (Y channel, at video resolution) and chroma (Cb and Cr channels, at half video resolution - 1 sample per 2x2 block). To display a frame we need to:
 
-1. Upsample (scale) chroma to luma (video) resolution
+1. Upsample (upscale) chroma to match video resolution
 2. Perform YCbCr -> RGB conversion
 3. Scale image to display resolution
 4. Dither result to display bit depth (8 bit)
