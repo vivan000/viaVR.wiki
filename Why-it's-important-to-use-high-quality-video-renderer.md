@@ -58,7 +58,7 @@ Let's assume we want to display 30 fps video on 60 hz screen. That means that ea
 ![](http://i.imgur.com/4aGgUR3.gif)
 ![](http://i.imgur.com/e7bK7pb.gif)
 
-Files for testing (23.976, 24, 25, 29.97, 30, 59.95, 60 fps): [720p](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/720p.7z), [720p 10-bit](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/720p_10.7z), [1080p](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/1080p.7z), [1080p 10-bit](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/1080p_10.7z), [DIY](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/diy.7z) (.avs scripts I used to create those files + .bat for encoding using x264).
+Files for testing (23.976, 24, 25, 29.97, 30, 59.94, 60 fps): [720p](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/720p.7z), [720p 10-bit](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/720p_10.7z), [1080p](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/1080p.7z), [1080p 10-bit](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/1080p_10.7z), [DIY](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/diy.7z) (.avs scripts I used to create those files + .bat for encoding using x264).
 
 ### Input bit depth
 Truncating is wrong. [Example, 10-bit input](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/input.mp4):
