@@ -1,0 +1,86 @@
+# High quality video renderer
+Video renderer is one of the most important parts of the video player. Its job is getting raw frames from the video decoder, converting them into display format and displaying them at correct time. Making "good enough" video renderer is quite trivial, however it doesn't mean that we should stop there.
+
+## Processing chain
+From decoder we get raw frames - they're in YCbCr format, usually with chroma subsampled (4:2:0). Each frame is represented as 3 planes (b/w images): luma (Y channel, at video resolution) and chroma (Cb and Cr channels, at half video resolution - 1 sample per 2x2 block). To display a frame we need to:
+
+1. Upsample (scale) chroma to luma (video) resolution
+2. Perform YCbCr -> RGB conversion
+3. Scale image to display resolution
+4. Dither result to display bit depth (8 bit)
+
+All processing should be done using high precision, using low internal precision (8 bit) leads to banding.
+
+Now I will explain each step and show why it's important to do it the right way. I will use following references:
+- [madVR](http://forum.doom9.org/showthread.php?t=146228) (because it does everything right and in the best possible way)
+- [viaVR](https://github.com/vivan000/viaVR) (when it will be done)
+- [MX Player](http://forum.xda-developers.com/apps/mx-player) (it uses standard Android implementation, so everything will be true for most, if not all, other media players on Android)
+
+I will include example videos, so you can check everything by yourself. Those examples are specifically made to make differences clear (high scaling factors/magnification), on real videos it might be much less noticeable. **Open images in separate tabs (with 100% scale factor) and switch between them.**
+
+### Upsampling
+In modern video formats chroma located in the middle left position of the 2x2 luma block. Some implementations assume wrong chroma position, which leads to half-pixel shift. Example (I'm using bilinear upsampling in this example, it's possible to use better scaling algorithm - see part about scaling below), 8x magnification:
+- [madVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/madvr.png)
+- viaVR
+- [MX Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/mx.png) (notice vertical shift)
+
+### Color conversion
+To perform YCbCr -> RGB conversion you need to use colormatrix. There're several standards that define different colormatrices, the most common are BT.601 and BT.709. BT.601 should be used on sources with Standard Definition (DVD), while BT.709 on sources with High Definition (BD). Some implementations assume that BT.601 should always be used, which leads to wrong colors. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/color.mp4):
+- [madVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/madvr.png)
+- [madVR with forced BT.601](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/madvr601.png)
+- viaVR
+- [MX Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/mx.png)
+
+### Scaling
+There's a number of scaling algorithms. They matter on large scaling factors, on small even bilinear could look fine. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/upscaling.png) (4x upscaling):
+- [nearest neighbor](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/nearest.png) (should never be used)
+- [bilinear](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/bilinear.png) (default scaling in most software, e.g. MX Player)
+- [bicubic 75](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/bicubic75.png) (the best most video software could do)
+- [lanczos 4](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/lanczos4.png) (the best most image software could do)
+- [lanczos 4 with antiringing](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/lanczos4ar.png) (see [this thread](http://forum.doom9.org/showthread.php?t=145358))
+- [jinc 4 with antiringing](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/jinc4ar.png)
+- [nnedi 32](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/nnedi64.png) (god tier, so-called "professionals" never ever heard about it. Really slow, you need powerful PC GPU to run it in realtime).
+
+### Dithering
+Dithering is needed to lower bit depth, since during all the conversion we're using high bit depth. There're different ways to dither down. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/dithering.png) (from 8 to 4 bits):
+- [none](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/none.png)
+- [random](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/random.png) (the best most software could do)
+- [modified random](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/randomc.png) ("colored noise")
+- [ordered](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/ordered.png)
+- [modified ordered](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/orderedc.png) ("colored noise")
+- [error diffusion 1](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/error_diffusion1c.png)
+- [error diffusion 2](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/error_diffusion2c.png)
+
+## Other important things
+### Presentation
+Let's assume we want to display 30 fps video on 60 hz screen. That means that each frame should be displayed for 2 vsync intervals (33.3 ms). If some frames will be displayed for longer or shorter periods - it will be very noticeable. So, using dumb presentation algorithm could lead to stuttering. Example (screen capture of 30 fps video displayed on 60 hz screen, slowed down to 20 fps):
+
+![](http://i.imgur.com/4aGgUR3.gif)
+![](http://i.imgur.com/e7bK7pb.gif)
+
+Files for testing (23.976, 24, 25, 29.97, 30, 59.95, 60 fps): [720p](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/720p.7z), [720p 10-bit](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/720p_10.7z), [1080p](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/1080p.7z), [1080p 10-bit](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/1080p_10.7z), [DIY](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/diy.7z) (.avs scripts I used to create those files + .bat for encoding using x264).
+
+### Input bit depth
+Truncating is wrong. [Example, 10-bit input](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/input.mp4):
+- [madVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/madvr.png) (native support)
+- viaVR (native support)
+- [MX Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/mx.png) (input is truncated to 8 bit)
+
+### Internal bit depth
+It should be high, otherwise you'll get banding. Example (8-bit 360p input, 720p output):
+- [madVR] (https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/precision/madvr.png) (16-bit)
+- viaVR (10-bit, but up to 32-bit float)
+- [MX Player] (https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/precision/mx.png) (8-bit)
+
+### Buffering
+The most simple renderer works like this:
+
+1. display frame (switch buffers)
+2. render next frame to back buffer
+
+It works well as long you can supply next frame while previous frame is shown. But even on fastest systems it's not always true, let alone when you have barely enough power. Frames have different complexity, system sometimes need resources, wild garbage collector could appear, etc.
+
+How to ensure that you always have frames to show? Buffer them, buffer a lot. Since it's a complex process, buffering frames at different stages is a good idea.
+
+### Debanding
+Debanding is cool.
