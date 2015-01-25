@@ -19,7 +19,7 @@ Now I will explain each step and show why it's important to do it the right way.
 I will include example videos, so you can check everything by yourself. Those examples are specifically made to make differences clear (high scaling factors/magnification), on real videos it might be much less noticeable. **Open images in separate tabs (with 100% scale factor) and switch between them.**
 
 ### Upsampling
-In modern video formats chroma located in the middle left position of the 2x2 luma block. Some implementations assume wrong chroma position, which leads to half-pixel shift. Example (I'm using bilinear upsampling in this example, it's possible to use better scaling algorithm - see part about scaling below), 4x magnification:
+In modern video formats chroma located in the middle left position of the 2x2 luma block. Some implementations assume wrong chroma position, which leads to half-pixel shift. [Example] (https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/upsampling.mp4) I'm using bilinear upsampling in this example, it's possible to use better scaling algorithm - see part about scaling below), 4x magnification:
 - [madVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/madvr.png)
 - viaVR
 - [MX Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/mx.png) (notice vertical shift)
