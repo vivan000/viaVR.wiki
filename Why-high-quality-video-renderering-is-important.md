@@ -25,7 +25,7 @@ In modern video formats chroma located in the middle left position of the 2x2 lu
 - [MX Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/mx.png) (notice vertical shift)
 
 ### Color conversion
-To perform YCbCr -> RGB conversion you need to use colormatrix. There're several standards that define different colormatrices, the most common are BT.601 and BT.709. BT.601 should be used on sources with Standard Definition (DVD), while BT.709 on sources with High Definition (BD). Some implementations assume that BT.601 should always be used, which leads to wrong colors. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/color.mp4):
+To perform YCbCr -> RGB conversion you need to use colormatrix. There're several standards that define different colormatrices, the most common are BT.601 and BT.709. BT.601 should be used on sources with Standard Definition (DVD), while BT.709 on sources with High Definition (BD). Some implementations assume that BT.601 should always be used, which leads to wrong colors. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/color.mp4) (720p, so BT.709 should be used):
 - [madVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/madvr.png)
 - [madVR with forced BT.601](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/madvr601.png)
 - viaVR
@@ -78,7 +78,7 @@ The most simple renderer works like this:
 1. display frame (switch buffers)
 2. render next frame to back buffer
 
-It works well as long you can supply next frame while previous frame is shown. But even on fastest systems it's not always true, let alone when you have barely enough power. Frames have different complexity, system sometimes need resources, wild garbage collector could appear, etc.
+It works well as long as you can supply next frame while previous frame is shown. But even on fastest systems it's not always true, let alone when you have barely enough power. Frames have different complexity, system sometimes need resources, wild garbage collector could appear, etc.
 
 How to ensure that you always have frames to show? Buffer them, buffer a lot. Since it's a complex process, buffering frames at different stages is a good idea.
 
