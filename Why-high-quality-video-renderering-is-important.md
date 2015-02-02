@@ -13,7 +13,7 @@ All processing should be done using high precision, using low internal precision
 
 Now I will explain each step and show why it's important to do it the right way. I will use following references:
 - [madVR](http://forum.doom9.org/showthread.php?t=146228) (because it does everything right and in the best possible way)
-- [viaVR](https://github.com/vivan000/viaVR) (when it will be done)
+- [viaVR](https://github.com/vivan000/viaVR)
 - [MX Player](http://forum.xda-developers.com/apps/mx-player) (it uses standard Android implementation, so everything will be true for most, if not all, other media players on Android)
 
 I will include example videos, so you can check everything by yourself. Those examples are specifically made to make differences clear (high scaling factors/magnification), on real videos it might be much less noticeable. **Open images in separate tabs (with 100% scale factor) and switch between them.**
@@ -21,14 +21,14 @@ I will include example videos, so you can check everything by yourself. Those ex
 ### Upsampling
 In modern video formats chroma located in the middle left position of the 2x2 luma block. Some implementations assume wrong chroma position, which leads to half-pixel shift. [Example] (https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/upsampling.mp4) (I'm using bilinear upsampling in this example, it's possible to use better scaling algorithm - see part about scaling below), 4x magnification:
 - [madVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/madvr.png)
-- viaVR
+- [viaVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/viavr.png)
 - [MX Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/mx.png) (notice vertical shift)
 
 ### Color conversion
 To perform YCbCr -> RGB conversion you need to use colormatrix. There're several standards that define different colormatrices, the most common are BT.601 and BT.709. BT.601 should be used on sources with Standard Definition (DVD), while BT.709 on sources with High Definition (BD). Some implementations assume that BT.601 should always be used, which leads to wrong colors. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/color.mp4) (720p, so BT.709 should be used):
 - [madVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/madvr.png)
 - [madVR with forced BT.601](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/madvr601.png)
-- viaVR
+- [viaVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/viavr.png)
 - [MX Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/mx.png)
 
 ### Scaling
@@ -63,13 +63,13 @@ Files for testing (23.976, 24, 25, 29.97, 30, 59.94, 60 fps): [720p](https://dl.
 ### Input bit depth
 Truncating is wrong. [Example, 10-bit input](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/input.mp4):
 - [madVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/madvr.png) (native support)
-- viaVR (native support)
+- [viaVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/viavr.png) (native support)
 - [MX Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/mx.png) (input is truncated to 8 bit)
 
 ### Internal bit depth
-It should be high, otherwise you'll get banding. Example (8-bit 360p input, 720p output):
+It should be high, otherwise you'll get banding. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/precision/precision.mp4) (8-bit 360p input, 720p output):
 - [madVR] (https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/precision/madvr.png) (16-bit)
-- viaVR (10-bit, but up to 32-bit float)
+- [viaVR] (https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/precision/viavr.png) (10-bit, but up to 32-bit float)
 - [MX Player] (https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/precision/mx.png) (8-bit)
 
 ### Buffering
