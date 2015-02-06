@@ -15,9 +15,10 @@ Now I will explain each step and show why it's important to do it the right way.
 - [madVR](http://forum.doom9.org/showthread.php?t=146228) (because it does everything right and in the best possible way)
 - [viaVR](https://github.com/vivan000/viaVR) (my implementation)
 - [MX Player](https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.pro)
-- [VLC](https://play.google.com/store/apps/details?id=org.videolan.vlc) (>expecting something from VLC)
-- [HD Video Player](https://play.google.com/store/apps/details?id=com.elift.hdplayer) (>HD)
-- [Video Player](https://play.google.com/store/apps/details?id=com.zgz.supervideo) (>supervideo)
+- [VLC](https://play.google.com/store/apps/details?id=org.videolan.vlc)
+- [HD Video Player](https://play.google.com/store/apps/details?id=com.elift.hdplayer)
+- [Video Player](https://play.google.com/store/apps/details?id=com.zgz.supervideo)
+- [BSPlayer](https://play.google.com/store/apps/details?id=com.bsplayer.bspandroid.free)
 
 I will include example videos, so you can check everything by yourself. Those examples are specifically made to make differences clear (high scaling factors/magnification), on real videos it might be much less noticeable. **Open images in separate tabs (with 100% scale factor) and switch between them.**
 
@@ -29,7 +30,7 @@ In modern video formats chroma located in the middle left position of the 2x2 lu
 - [VLC](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/vlc.png) (same)
 - [HD Video Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/HD%20Video%20Player.png) (same)
 - [Video Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/Video%20Player.png) (nearest neighbor + forced BT.709)
-
+- [BSPlayer](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/bsplayer.png) (same as others)
 
 ### Color conversion
 To perform YCbCr -> RGB conversion you need to use colormatrix. There're several standards that define different colormatrices, the most common are BT.601 and BT.709. BT.601 should be used on sources with Standard Definition (DVD), while BT.709 on sources with High Definition (BD). Some implementations assume that BT.601 should always be used, which leads to wrong colors. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/color.mp4) (720p, so BT.709 should be used):
@@ -40,6 +41,7 @@ To perform YCbCr -> RGB conversion you need to use colormatrix. There're several
 - [VLC](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/vlc.png) (same)
 - [HD Video Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/HD%20Video%20Player.png) (same, so much "HD")
 - [Video Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/Video%20Player.png) (hardcoded BT.709. Now rename it to "HD" player and it'll pass)
+- [BSPlayer](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/bsplayer.png) (same as others)
 
 ### Scaling
 There's a number of scaling algorithms. They matter on large scaling factors, on small even bilinear could look fine. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/upscaling.png) (4x upscaling):
@@ -78,6 +80,7 @@ Truncating is wrong. [Example, 10-bit input](https://dl.dropboxusercontent.com/u
 - [VLC](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/vlc.png) (same)
 - [HD Video Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/HD%20Video%20Player.png) (same)
 - [Video Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/Video%20Player.png) (same)
+- [BSPlayer](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/bsplayer.png) (dithered (yay!) to 5/6/5-bit RGB. In 2015)
 
 ### Internal bit depth
 It should be high, otherwise you'll get banding. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/precision/precision.mp4) (8-bit 360p input, 720p output):
@@ -87,6 +90,7 @@ It should be high, otherwise you'll get banding. [Example](https://dl.dropboxuse
 - [VLC](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/precision/vlc.png) (same)
 - [Video Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/precision/Video%20Player.png) (same)
 - [HD Video Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/precision/HD%20Video%20Player.png) (same)
+- [BSPlayer](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/bsplayer.png) (same)
 
 ### Buffering
 The most simple renderer works like this:
