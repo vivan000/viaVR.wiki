@@ -1,5 +1,5 @@
 # High quality video renderer
-Video renderer is one of the most important parts of the video player. Its job is getting raw frames from the video decoder, converting them into display format and displaying them at correct time. Making "good enough" video renderer is quite trivial, however it doesn't mean that we should stop there.
+Video renderer is one of the most important parts of the video player. Its job is getting raw frames from the video decoder, converting them into display format and displaying them at correct time. Making "good enough" video renderer is quite trivial, however it doesn't mean that it should be end goal.
 
 ## Processing chain
 From decoder we get raw frames - they're in YCbCr format, usually with chroma subsampled (4:2:0). Each frame is represented as 3 planes (b/w images): luma (Y channel, at video resolution) and chroma (Cb and Cr channels, at half video resolution - 1 sample per 2x2 block). To display a frame we need to:
@@ -54,7 +54,7 @@ There's a number of scaling algorithms. They matter on large scaling factors, on
 - [nnedi 32](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/nnedi64.png) (god tier, so-called "professionals" never ever heard about it. Really slow, you need powerful PC GPU to run it in realtime).
 
 ### Dithering
-Dithering is needed to lower bit depth, since during all the conversion we're using high bit depth. There're different ways to dither down. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/dithering.png) (from 8 to 4 bits):
+Dithering is needed for lowering bit depth to match display precision, since during all conversion is done using high precision. There're different ways to dither. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/dithering.png) (from 8 to 4 bits):
 - [none](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/none.png)
 - [random](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/random.png) (the best most software could do)
 - [modified random](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/randomc.png) ("colored noise")
@@ -65,7 +65,7 @@ Dithering is needed to lower bit depth, since during all the conversion we're us
 
 ## Other important things
 ### Presentation
-Let's assume we want to display 30 fps video on 60 hz screen. That means that each frame should be displayed for 2 vsync intervals (33.3 ms). If some frames will be displayed for longer or shorter periods - it will be very noticeable. So, using dumb presentation algorithm could lead to stuttering. Example (screen capture of 30 fps video displayed on 60 hz screen, slowed down to 20 fps):
+To display video (24~30 fps) on display (60 hz) each frame have to be repeated number of times (e.g. 3:2 for 24 fps and 2:2 for 30 fps). Stuttering happens when some frames are occasionally displayed for longer/shorter periods. On some devices presetaion is really messed up, on my Sony Z3 Compact I have quite terrible stuttering. Example (screen capture of 30 fps video displayed on 60 hz screen, slowed down by 3x):
 
 ![](http://i.imgur.com/4aGgUR3.gif)
 ![](http://i.imgur.com/e7bK7pb.gif)
@@ -80,7 +80,7 @@ Truncating is wrong. [Example, 10-bit input](https://dl.dropboxusercontent.com/u
 - [VLC](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/vlc.png) (same)
 - [HD Video Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/HD%20Video%20Player.png) (same)
 - [Video Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/Video%20Player.png) (same)
-- [BSPlayer](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/bsplayer.png) (dithered (yay!) to 5/6/5-bit RGB. In 2015)
+- [BSPlayer](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/input/bsplayer.png) (dithered to 5/6/5-bit RGB. Just why)
 
 ### Internal bit depth
 It should be high, otherwise you'll get banding. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/precision/precision.mp4) (8-bit 360p input, 720p output):
@@ -98,9 +98,9 @@ The most simple renderer works like this:
 1. display frame (switch buffers)
 2. render next frame to back buffer
 
-It works well as long as you can supply next frame while previous frame is shown. But even on fastest systems it's not always true, let alone when you have barely enough power. Frames have different complexity, system sometimes need resources, wild garbage collector could appear, etc.
+It works well as long as you can supply next frame while previous frame is shown. But even on fastest systems it's not always true, let alone on mobile devices. Frames have different complexity, system sometimes need resources, wild garbage collector could appear, etc.
 
 How to ensure that you always have frames to show? Buffer them, buffer a lot. Since it's a complex process, buffering frames at different stages is a good idea.
 
 ### Debanding
-Debanding is cool.
+It's really hard to preserve gradients when encoding with 8-bit profiles. Debanding filter is designed to fix badly preserved gradients (banding).
