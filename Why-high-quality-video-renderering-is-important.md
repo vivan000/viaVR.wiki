@@ -65,7 +65,7 @@ Dithering is needed for lowering bit depth to match display precision, since dur
 
 ## Other important things
 ### Presentation
-To display video (24~30 fps) on display (60 hz) each frame have to be repeated number of times (e.g. 3:2 for 24 fps and 2:2 for 30 fps). Stuttering happens when some frames are occasionally displayed for longer/shorter periods. On some devices presetaion is really messed up, on my Sony Z3 Compact I have quite terrible stuttering. Example (screen capture of 30 fps video displayed on 60 hz screen, slowed down by 3x):
+To display video (24~30 fps) on display (60 hz) each frame have to be repeated number of times (e.g. 3:2 for 24 fps and 2:2 for 30 fps). Stuttering happens when frames are occasionally displayed for longer/shorter periods. On some devices presentation is really messed up, e.g. on my Sony Z3 Compact I have quite terrible stuttering. Example (screen capture of 30 fps video displayed on 60 hz screen, slowed down by 3x):
 
 ![](http://i.imgur.com/4aGgUR3.gif)
 ![](http://i.imgur.com/e7bK7pb.gif)
