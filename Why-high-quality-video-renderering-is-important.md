@@ -103,4 +103,11 @@ It works well as long as you can supply next frame while previous frame is shown
 How to ensure that you always have frames to show? Buffer them, buffer a lot. Since it's a complex process, buffering frames at different stages is a good idea.
 
 ### Debanding
-It's really hard to preserve gradients when encoding with 8-bit profiles. Debanding filter is designed to fix badly preserved gradients (banding).
+It's really hard to preserve gradients when encoding with 8-bit profiles. Debanding filter is designed to fix badly preserved gradients (banding). Examples:
+- [source](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/akame.png) - [debanded](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/akame_debanded.png)
+- [source](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/grisaia.png) - [debanded](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/grisaia_debanded.png)
+- [source](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/terraformars.png) - [debanded](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/terraformars_debanded.png)
+- [source](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/wixoss.png) - [debanded](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/wixoss_debanded.png)
+- [source](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/madoka1.png) - [debanded](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/madoka1_debanded.png)
+- [source](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/madoka2.png) - [debanded](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/madoka2_debanded.png)
+- [source](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/madoka3.png) - [debanded](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/debanding/madoka3_debanded.png)
