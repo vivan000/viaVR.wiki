@@ -22,7 +22,7 @@ Now I will explain each step and show why it's important to do it the right way.
 
 I will include example videos, so you can check everything by yourself. Those examples are specifically made to make differences clear (high scaling factors/magnification), on real videos it might be much less noticeable. **Open images in separate tabs (with 100% scale factor) and switch between them.**
 
-### Upsampling
+### Chroma upsampling
 In modern video formats chroma located in the middle left position of the 2x2 luma block. Some implementations assume wrong chroma position, which leads to half-pixel shift. [Example] (https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/upsampling.mp4) (I'm using bilinear upsampling in this example, it's possible to use better scaling algorithm - see part about scaling below), 4x magnification:
 - [madVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/madvr.png)
 - [viaVR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling/viavr.png)
@@ -43,15 +43,23 @@ To perform YCbCr -> RGB conversion you need to use colormatrix. There're several
 - [Video Player](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/Video%20Player.png) (hardcoded BT.709. Now rename it to "HD" player and it'll pass)
 - [BSPlayer](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/colormatrix/bsplayer.png) (same as others)
 
-### Scaling
-There's a number of scaling algorithms. They matter on large scaling factors, on small even bilinear could look fine. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/upscaling.png) (4x upscaling):
+### Upscaling
+There's a number of upscaling algorithms. They matter on large scaling factors, on small even bilinear could look fine. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/upscaling.png) (4x upscaling):
 - [nearest neighbor](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/nearest.png) (should never be used)
 - [bilinear](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/bilinear.png) (default scaling in most software, e.g. MX Player)
 - [bicubic 75](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/bicubic75.png) (the best most video software could do)
 - [lanczos 4](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/lanczos4.png) (the best most image software could do)
-- [lanczos 4 with antiringing](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/lanczos4ar.png) (see [this thread](http://forum.doom9.org/showthread.php?t=145358))
-- [jinc 4 with antiringing](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/jinc4ar.png)
-- [nnedi 32](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/nnedi64.png) (god tier, so-called "professionals" never ever heard about it. Really slow, you need powerful PC GPU to run it in realtime).
+- [lanczos 4 AR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/lanczos4ar.png) (see [this thread](http://forum.doom9.org/showthread.php?t=145358))
+- [jinc 4 AR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/jinc4ar.png)
+- [nnedi 64](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upscaling/nnedi64.png) (god tier, so-called "professionals" never ever heard about it. Really slow, you need powerful PC GPU to run it in realtime).
+
+When upsampling chroma difference is not that big, but still might be noticeable on some sources. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling2/upsampling2.y4m) (2x upscaled using jinc 4 AR):
+- [nearest neighbor](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling2/nearest.png) (some software actually uses this, it's horrifying)
+- [bilinear](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling2/bilinear.png) (default scaling in most software, e.g. MX Player)
+- [catmull-rom](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling2/catmull_rom.png)
+- [lanczos 4 AR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling2/lanczos4ar.png)
+- [jinc 4 AR](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling2/jinc4ar.png)
+- [nnedi 64](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/upsampling2/nnedi64.png)
 
 ### Dithering
 Dithering is needed for lowering bit depth to match display precision, since during all conversion is done using high precision. There're different ways to dither. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/dithering.png) (from 8 to 4 bits):
