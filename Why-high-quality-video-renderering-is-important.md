@@ -12,7 +12,7 @@ From decoder we get raw frames - they're in YCbCr format, usually with chroma su
 All processing should be done using high precision, using low internal precision (8 bit) leads to banding.
 
 Now I will explain each step and show why it's important to do it the right way. I will use following references:
-- [madVR](http://forum.doom9.org/showthread.php?t=146228) (because it does everything right and in the best possible way)
+- [madVR](http://forum.doom9.org/showthread.php?t=146228) (because it does everything right)
 - [viaVR](https://github.com/vivan000/viaVR) (my implementation)
 - [MX Player](https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.pro)
 - [VLC](https://play.google.com/store/apps/details?id=org.videolan.vlc)
