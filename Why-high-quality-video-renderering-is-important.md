@@ -65,9 +65,9 @@ When upsampling chroma difference is not that big, but still might be noticeable
 Dithering is needed for lowering bit depth to match display precision, since during all conversion is done using high precision. There're different ways to dither. [Example](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/dithering.png) (from 8 to 4 bits):
 - [none](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/none.png)
 - [random](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/random.png) (the best most software could do)
-- [modified random](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/randomc.png) ("colored noise")
+- [modified random](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/randomc.png) ("opposite color")
 - [ordered](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/ordered.png)
-- [modified ordered](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/orderedc.png) ("colored noise")
+- [modified ordered](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/orderedc.png) ("opposite color")
 - [error diffusion 1](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/error_diffusion1c.png)
 - [error diffusion 2](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/dithering/error_diffusion2c.png)
 
