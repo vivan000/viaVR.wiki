@@ -73,10 +73,16 @@ Dithering is needed for lowering bit depth to match display precision, since dur
 
 ## Other important things
 ### Presentation
-To display video (24~30 fps) on display (60 hz) each frame have to be repeated number of times (e.g. 3:2 for 24 fps and 2:2 for 30 fps). Stuttering happens when frames are occasionally displayed for longer/shorter periods. On some devices presentation is really messed up, e.g. on my Sony Z3 Compact I have quite terrible stuttering. Example (screen capture of 30 fps video displayed on 60 hz screen, slowed down by 3x):
+To display video (24~30 fps) on a display (60 hz) each frame have to be repeated number of times (e.g. 3:2 for 24 fps and 2:2 for 30 fps).
+
+Stutter happens when frames are occasionally displayed for longer/shorter periods. On some devices presentation is really messed up, e.g. on my Sony Z3 Compact I have quite terrible stuttering. Example (screen capture of 30 fps video displayed on 60 hz screen, slowed down by 3x):
 
 ![](http://i.imgur.com/4aGgUR3.gif)
 ![](http://i.imgur.com/e7bK7pb.gif)
+
+Jitter happens when display refresh rate is not a perfect multiple of video framerate. It's possible to reduce it by blending frames that cause it. However this introduces blurring.
+
+![](http://i.imgur.com/haS92pq.png)
 
 Files for testing (23.976, 24, 25, 29.97, 30, 59.94, 60 fps): [720p](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/720p.7z), [720p 10-bit](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/720p_10.7z), [1080p](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/1080p.7z), [1080p 10-bit](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/1080p_10.7z), [DIY](https://dl.dropboxusercontent.com/u/16254258/android/viavr/rendering/presentation/diy.7z) (.avs scripts I used to create those files + .bat for encoding using x264).
 
